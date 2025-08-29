@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AutoVisualizer xmlns="http://schemas.microsoft.com/vstudio/debugger/natvis/2010">
+
+	<Type Name="_qstring&lt;char&gt;">
+		<DisplayString>{body.array,s8}</DisplayString>
+		<StringView>body.array,s8</StringView>
+		<Expand>
+			<Item Name="[length]">body.n ? body.n - 1 : 0</Item>
+			<Item Name="[size]">body.n</Item>
+			<Item Name="[capacity]">body.alloc</Item>
+			<ArrayItems>
+				<Size>body.n</Size>
+				<ValuePointer>body.array</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+	<Type Name="_qstring&lt;wchar_t&gt;">
+		<AlternativeType Name="_qstring&lt;unsigned char&gt;"/>
+		<DisplayString>{body.array,su}</DisplayString>
+		<StringView>body.array,su</StringView>
+		<Expand>
+			<Item Name="[length]">body.n ? body.n - 1 : 0</Item>
+			<Item Name="[size]">body.n</Item>
+			<Item Name="[capacity]">body.alloc</Item>
+			<ArrayItems>
+				<Size>body.n</Size>
+				<ValuePointer>body.array</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+
+	<Type Name="qvector&lt;*&gt;">
+		<DisplayString>size={n}</DisplayString>
+		<Expand>
+			<Item Name="[size]">n</Item>
+			<Item Name="[capacity]">alloc</Item>
+			<ArrayItems>
+				<Size>n</Size>
+				<ValuePointer>array</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+
+	<Type Name="qlist&lt;*&gt;">
+		<DisplayString>size={length}</DisplayString>
+		<Expand>
+			<Item Name="[size]">length</Item>
+			<LinkedListItems>
+				<Size>length</Size>
+				<HeadPointer>node.next</HeadPointer>
+				<NextPointer>next</NextPointer>
+				<ValueNode>reinterpret_cast&lt;qlist&lt;$T1&gt;::datanode_t*&gt;(this)-&gt;data</ValueNode>
+			</LinkedListItems>
+		</Expand>
+	</Type>
+
+	<Type Name="qstack&lt;*&gt;">
+		<DisplayString>size={n}</DisplayString>
+		<Expand>
+			<Item Name="[size]">n</Item>
+			<Item Name="[capacity]">alloc</Item>
+			<Item Name="[top]" Condition="n > 0">array[n-1]</Item>
+			<ArrayItems>
+				<Size>n</Size>
+				<ValuePointer>array</ValuePointer>
+			</ArrayItems>
+		</Expand>
+	</Type>
+</AutoVisualizer>
